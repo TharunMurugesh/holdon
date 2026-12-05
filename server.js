@@ -1,9 +1,11 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { handleCheck } from './api/check.js';
 
-const publicDir = resolve('public');
+const projectDir = dirname(fileURLToPath(import.meta.url));
+const publicDir = resolve(projectDir, 'public');
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],

@@ -1,9 +1,9 @@
-import { FLAGS, VERDICTS, assess, matchText, highest, complaintDraft } from './rules.js';
+import { SIGNALS, VERDICTS, assess, matchText, highest, complaintDraft } from './rules.js';
 
 const $ = (id) => document.getElementById(id);
 let run = 0;
 
-for (const flag of FLAGS) {
+for (const flag of SIGNALS) {
   const label = document.createElement('label');
   label.className = 'flag';
   const box = document.createElement('input');
@@ -14,7 +14,7 @@ for (const flag of FLAGS) {
   $('flags').append(label);
 }
 
-const reasonText = new Map(FLAGS.map((flag) => [flag.id, flag.reason || flag.why]));
+const reasonText = new Map(SIGNALS.map((signal) => [signal.id, signal.reason]));
 function show(level, signalIds = [], status = '', aiStrongWithoutSignals = false) {
   const verdict = VERDICTS[level] || VERDICTS.unsure;
   const fill = (id, items) => $(id).replaceChildren(...items.map((text) => {
@@ -71,7 +71,11 @@ $('check').addEventListener('click', async () => {
 $('speak').addEventListener('click', () => {
   if (!('speechSynthesis' in window)) { $('status').textContent = 'Read aloud is not available in this browser.'; return; }
   speechSynthesis.cancel();
-  speechSynthesis.speak(new SpeechSynthesisUtterance(`${$('verdict').textContent} ${$('steps').textContent}`));
+  const steps = [...$('steps').children].map((li) => li.textContent);
+  const utterance = new SpeechSynthesisUtterance([$('verdict').textContent, ...steps].join(' '));
+  utterance.lang = 'en-IN';
+  utterance.rate = 0.9; // Slower speech for frightened or elderly listeners.
+  speechSynthesis.speak(utterance);
 });
 
 $('tell').addEventListener('click', async () => {

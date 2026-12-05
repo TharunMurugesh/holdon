@@ -27,8 +27,8 @@
     <p>Choose anything the caller did or said.</p>
     <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
     <label for="story">Optional: type what the caller said</label>
-    <textarea id="story" maxlength="2000" rows="3" placeholder="Example: they say my parcel has drugs and I must stay on video"></textarea>
-    <div class="text-meta"><span>Typed text may be sent to Google's AI. Don't type OTPs or PINs.</span><span id="char-count">0 / 2,000</span></div>
+    <textarea id="story" maxlength="2000" rows="3" aria-describedby="privacy-note" placeholder="Example: they say my parcel has drugs and I must stay on video"></textarea>
+    <div class="text-meta"><span id="privacy-note">Typed text may be sent to Google's AI. Don't type OTPs or PINs.</span><span id="char-count" aria-live="off">0 / 2,000</span></div>
     <button id="check" type="button">Check this call</button>
   </section>
 
@@ -47,9 +47,9 @@
       <li><a href="tel:1930">Call 1930</a> immediately.</li>
       <li>Call your bank on the number printed on your card. Ask them to block and dispute.</li>
       <li>Keep screenshots, numbers and transaction IDs. Do not delete chats.</li>
-      <li>File at <a href="https://cybercrime.gov.in" rel="noopener" target="_blank">cybercrime.gov.in</a>.</li>
+      <li>File at <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a>.</li>
     </ol>
-    <form id="complaint">
+    <form id="complaint" autocomplete="off">
       <label>Amount lost <input name="amount" inputmode="numeric"></label>
       <label>Date and time <input name="when"></label>
       <label>Transaction reference (UTR) <input name="reference"></label>
@@ -65,6 +65,7 @@
   <p class="note">Hold On cannot confirm that a call is safe. Report suspicious numbers on
     <a href="https://sancharsaathi.gov.in" rel="noopener noreferrer" target="_blank">Sanchar Saathi (Chakshu)</a>.</p>
 </main>
+<noscript><p class="note">Turn on JavaScript to check a call. You can still call 1930 above.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

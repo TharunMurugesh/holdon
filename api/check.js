@@ -20,8 +20,10 @@ export async function askModel(text, key, fetcher = fetch) {
       systemInstruction: { parts: [{ text: PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: `Untrusted caller text:\n${redact(text)}` }] }],
       generationConfig: {
+        temperature: 0,
         responseMimeType: 'application/json',
-        responseJsonSchema: {
+        // OpenAPI-style schema (uppercase types) belongs in responseSchema.
+        responseSchema: {
           type: 'OBJECT',
           required: ['level', 'signals'],
           properties: {

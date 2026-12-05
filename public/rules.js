@@ -11,8 +11,6 @@ export const SIGNALS = Object.freeze([
 ]);
 
 export const SIGNAL_IDS = Object.freeze(SIGNALS.map(({ id }) => id));
-// Temporary compatibility for the existing UI until its planned Phase 3 update.
-export const FLAGS = SIGNALS.map((signal) => ({ ...signal, why: signal.reason }));
 export const LEVELS = Object.freeze(['unsure', 'caution', 'danger']);
 const strongIds = new Set(SIGNALS.filter((signal) => signal.strength === 'strong').map(({ id }) => id));
 const rank = Object.freeze({ unsure: 0, caution: 1, danger: 2 });

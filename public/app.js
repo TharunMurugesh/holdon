@@ -61,6 +61,8 @@ function render({ level, signals = [], score, status = '', ai = null, aiStrongWi
     el('p', {}, trick.explanation),
   )));
   result.hidden = false;
+  $('next').hidden = false;
+  $('next').dataset.level = level;
   $('placeholder').hidden = true;
 }
 

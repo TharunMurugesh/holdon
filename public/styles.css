@@ -73,6 +73,8 @@ textarea, input:not([type]), input[type="text"], form input {
   background: #fff; border: 1.5px solid #bdb8ad; border-radius: 10px;
 }
 textarea:focus, form input:focus { border-color: var(--ink); }
+#story { resize: none; height: 11.5rem; overflow-y: auto; }
+#draft { resize: vertical; }
 .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
 .meta span:last-child { white-space: nowrap; }
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -156,7 +158,7 @@ textarea:focus, form input:focus { border-color: var(--ink); }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 [hidden] { display: none !important; }
-#result, #h-check { scroll-margin-top: 72px; }
+#result, #next, #h-check { scroll-margin-top: 72px; }
 .tools .btn, .grid2 .btn { font-size: 0.95rem; padding: 10px 12px; }
 
 /* Placeholder shown beside the checker on wide screens */
@@ -167,34 +169,68 @@ textarea:focus, form input:focus { border-color: var(--ink); }
 .how li::before { content: counter(h); position: absolute; left: 0; top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #bdb8ad; display: grid; place-items: center; font-weight: 700; color: var(--ink); }
 .how strong { display: block; color: var(--ink); }
 
-/* Tablet and up: lead with the check, help panel follows the result */
+
+/* Next-steps card */
+.next h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.next .script { margin-top: 12px; }
+.next[data-level="danger"] { border-color: var(--danger); border-width: 2px; }
+.next[data-level="caution"] { border-color: var(--caution); border-width: 2px; }
+
+/* ---------- Tablet and desktop: follow the procedure ----------
+   Row 1: what did they say   Row 2: verdict and reasoning
+   Row 3: what to say / next steps  |  Call 1930 box          */
 @media (min-width: 640px) {
-  .wrap { max-width: 46rem; padding: 0 24px; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "check" "result" "stop" "paid" "foot"; column-gap: 24px; }
-  .layout > .card[aria-labelledby="h-check"] { grid-area: check; }
-  .layout > #result, .layout > #placeholder { grid-area: result; }
+  .wrap { max-width: 1240px; padding: 0 24px; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "check" "result" "next" "stop" "paid" "foot";
+    column-gap: 24px;
+  }
+  #check-card { grid-area: check; }
+  #result, #placeholder { grid-area: result; }
+  #next { grid-area: next; }
   .layout > .stop { grid-area: stop; }
   .layout > .paid { grid-area: paid; }
   .layout > .foot { grid-area: foot; }
-  .card { padding: 28px; }
-  .stop { padding: 28px; }
+  .card, .stop { padding: 28px; }
+  .placeholder { display: block; }
+  .placeholder[hidden] { display: none !important; }
+  .how { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .how li:nth-child(2) { border-top: 0; }
   .stop-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 }
 
-/* Desktop: two columns that use the full width */
-@media (min-width: 1000px) {
-  .wrap { max-width: 1240px; padding: 0 32px; }
-  .layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "check result" "stop stop" "paid paid" "foot foot"; align-items: start; }
-  .placeholder { display: block; }
-  .placeholder[hidden] { display: none !important; }
-  .stop { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; align-items: start; }
-  .stop .eyebrow, .stop h1, .stop .legal { grid-column: 1; }
-  .stop-list { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
-  .stop .btn { grid-column: 1; }
-  .result .grid2 { grid-template-columns: repeat(4, 1fr); }
-  .paid form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .paid form label:nth-last-of-type(1), .paid form .btn { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "check check" "result result" "next stop" "paid paid" "foot foot";
+    align-items: stretch;
+  }
+  /* Before the first check there are no next steps, so the help box takes the row. */
+  .layout:has(#next[hidden]) { grid-template-areas: "check check" "result result" "stop stop" "paid paid" "foot foot"; }
+  .layout > .stop, #next { margin-top: 0; }
+  .layout > .stop { display: flex; flex-direction: column; margin: 0 0 16px; }
+  #next { margin-bottom: 16px; }
+  .layout > .stop .btn { margin-top: auto; }
+  .layout > .stop .legal { margin-bottom: 20px; }
+  .layout:not(:has(#next[hidden])) .stop-list { grid-template-columns: 1fr; }
+  .next-call { display: none; } /* the Call 1930 box sits right beside it */
 }
-@media (min-width: 1000px) and (min-height: 860px) {
-  .layout > .card[aria-labelledby="h-check"] { position: sticky; top: 72px; }
+
+@media (min-width: 1000px) {
+  .wrap { padding: 0 32px; }
+  /* Row 1: input on the left, ways to add it on the right */
+  .check { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 32px; align-items: start; }
+  .check-actions .tools .btn:first-child, .check-actions .tools .upload .btn { margin-top: 0; }
+  .check-actions { padding-top: 6px; }
+  /* Row 2: verdict on the left, reasoning on the right */
+  .result { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; align-items: start; }
+  .result .flagged h3 { margin-top: 0; }
+  .how { grid-template-columns: repeat(4, 1fr); }
+  .how li { border-top: 0; padding: 48px 0 0; }
+  .how li::before { top: 4px; }
+  .layout:has(#next[hidden]) .stop-list { grid-template-columns: repeat(4, 1fr); }
+  .paid form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .paid form label:last-of-type, .paid form .btn { grid-column: 1 / -1; }
 }

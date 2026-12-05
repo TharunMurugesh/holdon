@@ -32,38 +32,42 @@
     <a class="btn btn-light" href="tel:1930">Call 1930 — National cyber fraud helpline</a>
   </section>
 
-  <section class="card" aria-labelledby="h-check">
-    <h2 id="h-check">What did they say?</h2>
-    <p class="muted">Speak, type or add a screenshot. We will point out the tricks they are using.</p>
+  <section id="check-card" class="card check" aria-labelledby="h-check">
+    <div class="check-input">
+      <h2 id="h-check">What did they say?</h2>
+      <p class="muted">Speak, type or add a screenshot. We will point out the tricks they are using.</p>
 
-    <label for="story" class="sr-only">What the caller said</label>
-    <textarea id="story" maxlength="2000" rows="5" aria-describedby="privacy-note"
-      placeholder="For example: They said they are from CBI, my parcel had drugs, and I must stay on video."></textarea>
-    <div class="meta"><span id="privacy-note">OTP-like numbers, emails and UPI IDs are removed before the AI sees your text. Nothing is stored.</span><span id="char-count">0 / 2,000</span></div>
+      <label for="story" class="sr-only">What the caller said</label>
+      <textarea id="story" maxlength="2000" rows="6" aria-describedby="privacy-note"
+        placeholder="For example: They said they are from CBI, my parcel had drugs, and I must stay on video."></textarea>
+      <div class="meta"><span id="privacy-note">OTP-like numbers, emails and UPI IDs are removed before the AI sees your text. Nothing is stored.</span><span id="char-count">0 / 2,000</span></div>
+    </div>
 
-    <div class="tools">
-      <button id="mic" type="button" class="btn btn-outline" aria-pressed="false" hidden>Speak</button>
-      <div class="upload">
-        <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="shot-note">
-        <label for="shot" class="btn btn-outline">Add screenshot</label>
+    <div class="check-actions">
+      <div class="tools">
+        <button id="mic" type="button" class="btn btn-outline" aria-pressed="false" hidden>Speak</button>
+        <div class="upload">
+          <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="shot-note">
+          <label for="shot" class="btn btn-outline">Add screenshot</label>
+        </div>
       </div>
-    </div>
-    <div id="shot-preview" class="shot" hidden>
-      <img id="shot-img" alt="Screenshot to check">
-      <button id="shot-clear" type="button" class="linkbtn">Remove</button>
-    </div>
-    <p id="shot-note" class="small muted">Crop out any OTP, PIN or bank details from screenshots first.</p>
+      <div id="shot-preview" class="shot" hidden>
+        <img id="shot-img" alt="Screenshot to check">
+        <button id="shot-clear" type="button" class="linkbtn">Remove</button>
+      </div>
+      <p id="shot-note" class="small muted">Crop out any OTP, PIN or bank details from screenshots first.</p>
 
-    <details class="flags-box">
-      <summary>Or tick what the caller is doing</summary>
-      <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
-    </details>
+      <details class="flags-box">
+        <summary>Or tick what the caller is doing</summary>
+        <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
+      </details>
 
-    <button id="check" type="button" class="btn btn-primary">Check this call</button>
+      <button id="check" type="button" class="btn btn-primary">Check this call</button>
 
-    <div class="samples-row">
-      <span class="small muted" id="samples-label">Try an example:</span>
-      <div id="samples" class="samples" role="group" aria-labelledby="samples-label"></div>
+      <div class="samples-row">
+        <span class="small muted" id="samples-label">Try an example:</span>
+        <div id="samples" class="samples" role="group" aria-labelledby="samples-label"></div>
+      </div>
     </div>
   </section>
 
@@ -78,19 +82,21 @@
   </aside>
 
   <section id="result" class="card result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
-    <div class="result-head">
-      <span class="level" aria-hidden="true"></span>
-      <span class="score"><span id="score">0</span><span class="score-of">/100 risk</span></span>
-    </div>
-    <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
-    <h2 id="verdict"></h2>
-    <p id="summary" class="summary"></p>
-    <p id="status" class="small muted" role="status"></p>
+    <div class="result-main">
+      <div class="result-head">
+        <span class="level" aria-hidden="true"></span>
+        <span class="score"><span id="score">0</span><span class="score-of">/100 risk</span></span>
+      </div>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+      <h2 id="verdict"></h2>
+      <p id="summary" class="summary"></p>
+      <p id="status" class="small muted" role="status"></p>
 
-    <div id="who" class="who" hidden>
-      <p class="label">They claim to be</p>
-      <p class="who-name" id="who-label"></p>
-      <p id="who-verify"></p>
+      <div id="who" class="who" hidden>
+        <p class="label">They claim to be</p>
+        <p class="who-name" id="who-label"></p>
+        <p id="who-verify"></p>
+      </div>
     </div>
 
     <div class="flagged">
@@ -98,9 +104,12 @@
       <ol id="tricks" class="tricks"></ol>
       <ul id="reasons" class="reasons"></ul>
     </div>
+  </section>
 
+  <section id="next" class="card next" aria-labelledby="h-next" hidden>
+    <h2 id="h-next">What to say and do next</h2>
     <div class="script">
-      <p class="label">What to say, then hang up</p>
+      <p class="label">Say this, then hang up</p>
       <p id="hangup"></p>
       <p class="small muted">Hang up even if they shout, threaten or say you will be arrested.</p>
     </div>
@@ -108,7 +117,7 @@
     <h3>Then do this</h3>
     <ol id="steps" class="steps"></ol>
 
-    <a class="btn btn-danger" href="tel:1930">Call 1930 now</a>
+    <a class="btn btn-danger next-call" href="tel:1930">Call 1930 now</a>
     <div class="grid2">
       <button id="sos" type="button" class="btn btn-outline" aria-describedby="sos-note">Alert family</button>
       <button id="tell" type="button" class="btn btn-outline">Text someone I trust</button>

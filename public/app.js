@@ -9,12 +9,14 @@ for (const flag of FLAGS) {
   const box = document.createElement('input');
   box.type = 'checkbox';
   box.value = flag.id;
+  box.name = flag.id;
   label.append(box, document.createTextNode(flag.label));
   $('flags').append(label);
 }
 
-function show(level, reasons, status) {
-  const verdict = VERDICTS[level];
+const reasonText = new Map(FLAGS.map((flag) => [flag.id, flag.reason || flag.why]));
+function show(level, signalIds = [], status = '', aiStrongWithoutSignals = false) {
+  const verdict = VERDICTS[level] || VERDICTS.unsure;
   const fill = (id, items) => $(id).replaceChildren(...items.map((text) => {
     const li = document.createElement('li');
     li.textContent = text;
@@ -23,43 +25,66 @@ function show(level, reasons, status) {
   $('result').dataset.level = level;
   $('verdict').textContent = verdict.title;
   fill('steps', verdict.steps);
-  fill('reasons', reasons);
+  const explanations = [...new Set(signalIds.map((id) => reasonText.get(id)).filter(Boolean))];
+  if (aiStrongWithoutSignals) explanations.push('The AI check found strong scam signs.');
+  fill('reasons', explanations);
   $('status').textContent = status;
   $('result').hidden = false;
 }
+
+$('story').addEventListener('input', () => {
+  $('char-count').textContent = `${$('story').value.length.toLocaleString()} / 2,000`;
+});
 
 $('check').addEventListener('click', async () => {
   const current = ++run;
   const text = $('story').value.trim();
   const ticked = [...document.querySelectorAll('#flags input:checked')].map((box) => box.value);
   const local = assess([...new Set([...ticked, ...matchText(text)])]);
-  // Show the rule result instantly; the AI only adds to it.
-  show(local.level, local.reasons, text ? 'Checking your description…' : '');
+  // Render the rule result before any network request.
+  show(local.level, local.signals, text ? 'Checking your description…' : '');
   $('result').focus();
   if (!text) return;
+
   try {
-    const res = await fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text }), signal: AbortSignal.timeout(9000) });
-    if (!res.ok) throw new Error(res.status);
-    const ai = await res.json();
+    const response = await fetch('/api/check', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(9000),
+    });
+    if (!response.ok) throw new Error(`Check failed (${response.status})`);
+    const ai = await response.json();
     if (current !== run) return;
-    show(highest(local.level, ai.level), [...new Set([...local.reasons, ...ai.reasons])],
-      ai.source === 'rules' ? 'AI check unavailable. Showing the basic check.' : 'Checked with AI and safety rules.');
+    const aiSignals = Array.isArray(ai.reasons) ? ai.reasons : [];
+    const allSignals = [...new Set([...local.signals, ...aiSignals])];
+    const resultLevel = highest(local.level, ai.level);
+    const status = ai.source === 'rules'
+      ? 'AI check unavailable. Showing the rule-based result.'
+      : 'Checked with AI and safety rules.';
+    show(resultLevel, allSignals, status, ai.aiStrongWithoutSignals === true);
   } catch {
-    if (current === run) show(local.level, local.reasons, 'AI check unavailable. Showing the basic check.');
+    if (current === run) show(local.level, local.signals, 'AI check unavailable. Showing the rule-based result.');
   }
 });
 
 $('speak').addEventListener('click', () => {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in window)) { $('status').textContent = 'Read aloud is not available in this browser.'; return; }
   speechSynthesis.cancel();
   speechSynthesis.speak(new SpeechSynthesisUtterance(`${$('verdict').textContent} ${$('steps').textContent}`));
 });
 
-$('tell').addEventListener('click', () => {
-  const message = 'I am getting a suspicious call and I am worried. Please call me or come to me now.';
-  if (navigator.share) navigator.share({ text: message }).catch(() => {});
-  else window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+$('tell').addEventListener('click', async () => {
+  const message = 'I am getting a suspicious call and feel worried. Please call me now and help me get somewhere safe.';
+  if (navigator.share) {
+    try { await navigator.share({ text: message }); return; } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(message);
+    $('status').textContent = 'Message copied. Send it to someone you trust.';
+  } catch {
+    $('status').textContent = `Copy this message to someone you trust: ${message}`;
+  }
 });
 
 $('complaint').addEventListener('submit', (event) => {
@@ -69,5 +94,5 @@ $('complaint').addEventListener('submit', (event) => {
 
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('draft').value); $('copy').textContent = 'Copied'; }
-  catch { $('draft').select(); }
+  catch { $('draft').focus(); $('draft').select(); }
 });

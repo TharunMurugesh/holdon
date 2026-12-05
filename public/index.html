@@ -3,26 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hold On: scam call help</title>
-<meta name="description" content="On a suspicious call? Check it in seconds and know what to do.">
-<link rel="stylesheet" href="style.css">
+<title>Hold On — Check a suspicious call</title>
+<meta name="theme-color" content="#173f32">
+<meta name="description" content="Pause, spot warning signs, and get help before sharing money or information.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
-  <h1>Hold On.</h1>
-  <p class="lead">Scared by a call? You are allowed to stop. Tick what is happening.</p>
-  <a class="call" href="tel:1930">Money already sent? Call 1930 now</a>
+  <header class="brand"><span aria-hidden="true">H</span> Hold On</header>
+  <section class="stop" aria-labelledby="stop-title">
+    <p class="eyebrow">Being pressured on a call?</p>
+    <h1 id="stop-title">Stop. Take a breath.</h1>
+    <ul class="stop-list">
+      <li>End the call.</li><li>Do not pay.</li>
+      <li>Do not share OTPs, PINs, or your screen.</li><li>Contact someone you trust.</li>
+    </ul>
+    <p class="legal">Digital arrest has no basis in Indian law.</p>
+    <a class="call" href="tel:1930">Call 1930</a>
+  </section>
 
   <section aria-labelledby="h-flags">
     <h2 id="h-flags">What is the caller doing?</h2>
-    <div id="flags"></div>
-    <label for="story">Or describe the call (optional)</label>
+    <p>Choose anything the caller did or said.</p>
+    <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
+    <label for="story">Optional: type what the caller said</label>
     <textarea id="story" maxlength="2000" rows="3" placeholder="Example: they say my parcel has drugs and I must stay on video"></textarea>
-    <p class="note">Typed text may be sent to Google's AI to check it. Do not type OTPs, PINs or card numbers.</p>
+    <div class="text-meta"><span>Typed text may be sent to Google's AI. Don't type OTPs or PINs.</span><span id="char-count">0 / 2,000</span></div>
     <button id="check" type="button">Check this call</button>
   </section>
 
-  <section id="result" tabindex="-1" aria-live="assertive" hidden>
+  <section id="result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
     <h2 id="verdict"></h2>
     <ol id="steps"></ol>
     <ul id="reasons"></ul>
@@ -52,8 +62,8 @@
     <button id="copy" type="button">Copy draft</button>
   </details>
 
-  <p class="note">This is guidance, not a guarantee. Report suspicious numbers on
-    <a href="https://sancharsaathi.gov.in" rel="noopener" target="_blank">Sanchar Saathi (Chakshu)</a>.</p>
+  <p class="note">Hold On cannot confirm that a call is safe. Report suspicious numbers on
+    <a href="https://sancharsaathi.gov.in" rel="noopener noreferrer" target="_blank">Sanchar Saathi (Chakshu)</a>.</p>
 </main>
 <script type="module" src="app.js"></script>
 </body>

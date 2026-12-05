@@ -119,7 +119,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const server = createApp();
   const port = Number(process.env.PORT) || 3000;
   server.listen(port, '0.0.0.0', () => {
-    process.stdout.write(`Hold On listening on port ${port}\n`);
+    process.stdout.write(`Hold On running at http://localhost:${port} (AI: ${process.env.ANTHROPIC_API_KEY ? 'Claude on' : 'off, rules only - add ANTHROPIC_API_KEY to .env'})\n`);
   });
   for (const signal of ['SIGTERM', 'SIGINT']) {
     process.on(signal, () => server.close(() => process.exit(0)));

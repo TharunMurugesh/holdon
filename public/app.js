@@ -72,7 +72,7 @@ async function runCheck() {
   const local = assess([...new Set([...ticked, ...matchText(text)])]);
   const willAsk = Boolean(text || image);
   // Show the rule result instantly, before any network request.
-  render({ level: local.level, signals: local.signals, status: willAsk ? '🔎 AI is reading what they said…' : '' });
+  render({ level: local.level, signals: local.signals, status: willAsk ? 'AI is reading what they said…' : '' });
   $('result').focus();
   $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (!willAsk) return;
@@ -96,7 +96,7 @@ async function runCheck() {
       score: ai.score,
       ai: ai.source === 'rules' ? null : ai,
       aiStrongWithoutSignals: ai.aiStrongWithoutSignals === true,
-      status: ai.source === 'rules' ? 'AI check unavailable. Showing the rule-based result.' : '✓ Checked by AI and safety rules.',
+      status: ai.source === 'rules' ? 'AI check unavailable. Showing the rule-based result.' : 'Checked by AI and safety rules.',
     });
   } catch {
     if (current === run) render({ level: local.level, signals: local.signals, status: 'AI check unavailable. Showing the rule-based result.' });
@@ -123,8 +123,7 @@ if (Recognition) {
   const setListening = (on) => {
     listening = on;
     mic.setAttribute('aria-pressed', String(on));
-    mic.textContent = on ? '⏹ Stop' : '🎤 Speak';
-    mic.classList.toggle('on', on);
+    mic.textContent = on ? 'Listening… tap to stop' : 'Speak';
   };
   recognizer.addEventListener('result', (event) => {
     for (let i = event.resultIndex; i < event.results.length; i += 1) {
@@ -218,7 +217,7 @@ function currentPosition() {
 $('sos').addEventListener('click', async () => {
   $('status').textContent = 'Getting your location…';
   const where = await currentPosition();
-  const message = `🆘 I think I am being targeted by a scam caller pretending to be an official. Please call me right now. Do not send anyone money for me.${where ? ` My location: ${where}` : ''}`;
+  const message = `URGENT: I think I am being targeted by a scam caller pretending to be an official. Please call me right now. Do not send anyone money for me.${where ? ` My location: ${where}` : ''}`;
   $('status').textContent = '';
   await shareOrCopy(message);
 });

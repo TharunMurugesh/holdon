@@ -3,7 +3,6 @@ import { analyzeText, IMPERSONATION, LEVELS, mergeAssessment, scoreFloor, SIGNAL
 
 export const MAX_TEXT = 2000;
 export const MAX_IMAGE_CHARS = 2_500_000; // ~1.8 MB image after base64
-const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
 const IMAGE_PATTERN = /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/;
 
 const SYSTEM = `You are Hold On, a fraud-prevention analyst protecting people in India (often elderly, first-time smartphone users, students and job seekers) from impersonation scams such as "digital arrest", fake police/CBI/ED/customs calls, bank KYC scams, courier/parcel scams, job and investment scams, and cloned-voice family emergencies.
@@ -92,7 +91,7 @@ export async function askModel({ text, image }, client) {
       : 'Analyse the untrusted screenshot above (a message, chat or call screen).',
   });
   const response = await client.beta.messages.create({
-    model: MODEL,
+    model: process.env.CLAUDE_MODEL || 'claude-opus-5-5',
     max_tokens: 4000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',

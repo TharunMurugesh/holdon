@@ -43,13 +43,20 @@ Skip link, semantic HTML with labelled fields, voice input, a fieldset/legend fo
 - **AI layer (fake Claude client):** the AI cannot lower a verdict or score, redacted text is what reaches the model, screenshots are sent as image blocks, refusals and malformed output fall back to the rules, highlights are sanitised and capped, and the app works with no API key.
 - **Server:** health check, CSP headers, 404 and path traversal, 405/415/400/413 handling, and the rate limiter (blocking and window reset).
 
-## Run
+## Run locally
+Requires Node.js 22.9 or later.
 ```bash
+git clone https://github.com/TharunMurugesh/holdon.git
+cd holdon
 npm install
-npm test          # run all tests
-npm run dev       # http://localhost:3000
+cp .env.example .env    # then paste your ANTHROPIC_API_KEY into .env
+npm run local           # http://localhost:3000  (npm run dev reloads on save)
+npm test                # 32 tests, no API key or network needed
 ```
-Run `npm install`, then set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`, which defaults to `claude-opus-5-5` at low effort) to turn on the AI check. Without a key, the rules still work. On Railway, the app runs `node server.js` and uses `/health` as its health check.
+Without a key the app still runs using its built-in rules; the terminal says whether the AI is on. Optional `.env` settings: `CLAUDE_MODEL` (defaults to `claude-opus-5-5` at low effort; `claude-haiku-5-5` is faster) and `PORT`.
+
+## Deploy (Railway)
+Railway runs `npm start` (`node server.js`) and checks `/health`. Set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`) in the service variables. `.env` is git-ignored and never deployed.
 
 ## Project layout
 ```

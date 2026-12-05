@@ -4,98 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hold On — Check a suspicious call</title>
-<meta name="theme-color" content="#173f32">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="description" content="Pause, spot the scammer's tricks with AI, and get help before sharing money or information.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#h-check">Skip to the call checker</a>
-<main>
-  <header class="brand"><span aria-hidden="true">H</span> Hold On <small>AI scam shield</small></header>
 
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>Hold On</span>
+    <a class="topcall" href="tel:1930">Call 1930</a>
+  </div>
+</header>
+
+<main class="wrap">
   <section class="stop" aria-labelledby="stop-title">
-    <p class="eyebrow">Being pressured on a call?</p>
-    <h1 id="stop-title">Stop. Take a breath.</h1>
-    <ul class="stop-list">
-      <li>End the call.</li><li>Do not pay.</li>
-      <li>Do not share OTPs, PINs, or your screen.</li><li>Contact someone you trust.</li>
-    </ul>
-    <p class="legal">Digital arrest has no basis in Indian law.</p>
-    <a class="call" href="tel:1930">📞 Call 1930 cyber helpline</a>
+    <p class="eyebrow">Someone pressuring you on a call?</p>
+    <h1 id="stop-title">Stop. You are not in trouble.</h1>
+    <ol class="stop-list">
+      <li><strong>End the call.</strong> A real officer will not mind.</li>
+      <li><strong>Do not pay</strong> anyone, for any reason.</li>
+      <li><strong>Do not share</strong> OTPs, PINs or your screen.</li>
+      <li><strong>Tell someone</strong> you trust, right now.</li>
+    </ol>
+    <p class="legal">“Digital arrest” does not exist in Indian law. Police never arrest anyone over a video call.</p>
+    <a class="btn btn-light" href="tel:1930">Call 1930 — National cyber fraud helpline</a>
   </section>
 
-  <section aria-labelledby="h-check">
+  <section class="card" aria-labelledby="h-check">
     <h2 id="h-check">What did they say?</h2>
-    <p>Say it, type it, or upload a screenshot. AI will point out the tricks.</p>
+    <p class="muted">Speak, type or add a screenshot. We will point out the tricks they are using.</p>
 
-    <div class="input-wrap">
-      <label for="story" class="sr-only">What the caller said</label>
-      <textarea id="story" maxlength="2000" rows="5" aria-describedby="privacy-note"
-        placeholder="Example: They say they are from CBI, my parcel had drugs and I must stay on video"></textarea>
-      <button id="mic" type="button" class="mic" aria-pressed="false" hidden>🎤 Speak</button>
-    </div>
-    <div class="text-meta"><span id="privacy-note">Numbers that look like OTPs, emails and UPI IDs are removed before AI sees your text. Nothing is stored.</span><span id="char-count">0 / 2,000</span></div>
+    <label for="story" class="sr-only">What the caller said</label>
+    <textarea id="story" maxlength="2000" rows="5" aria-describedby="privacy-note"
+      placeholder="For example: They said they are from CBI, my parcel had drugs, and I must stay on video."></textarea>
+    <div class="meta"><span id="privacy-note">OTP-like numbers, emails and UPI IDs are removed before the AI sees your text. Nothing is stored.</span><span id="char-count">0 / 2,000</span></div>
 
-    <div class="upload">
-      <label for="shot" class="upload-label">📷 Add a screenshot of the message or chat</label>
-      <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="shot-note">
-      <p id="shot-note" class="note">Crop out any OTP, PIN or bank details first. Screenshots are checked by AI and not stored.</p>
-      <div id="shot-preview" hidden><img id="shot-img" alt="Screenshot to check"><button id="shot-clear" type="button" class="link">Remove screenshot</button></div>
+    <div class="tools">
+      <button id="mic" type="button" class="btn btn-outline" aria-pressed="false" hidden>Speak</button>
+      <div class="upload">
+        <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="shot-note">
+        <label for="shot" class="btn btn-outline">Add screenshot</label>
+      </div>
     </div>
+    <div id="shot-preview" class="shot" hidden>
+      <img id="shot-img" alt="Screenshot to check">
+      <button id="shot-clear" type="button" class="linkbtn">Remove</button>
+    </div>
+    <p id="shot-note" class="small muted">Crop out any OTP, PIN or bank details from screenshots first.</p>
 
     <details class="flags-box">
       <summary>Or tick what the caller is doing</summary>
       <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
     </details>
 
-    <button id="check" type="button" class="primary">Check this call</button>
+    <button id="check" type="button" class="btn btn-primary">Check this call</button>
 
-    <p class="samples-title">Try an example:</p>
-    <div id="samples" class="samples"></div>
+    <div class="samples-row">
+      <span class="small muted" id="samples-label">Try an example:</span>
+      <div id="samples" class="samples" role="group" aria-labelledby="samples-label"></div>
+    </div>
   </section>
 
-  <section id="result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
+  <section id="result" class="card result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
+    <div class="result-head">
+      <span class="level" aria-hidden="true"></span>
+      <span class="score"><span id="score">0</span><span class="score-of">/100 risk</span></span>
+    </div>
     <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
-    <p class="score"><span id="score">0</span>/100 scam risk</p>
     <h2 id="verdict"></h2>
     <p id="summary" class="summary"></p>
-    <p id="status" class="note" role="status"></p>
+    <p id="status" class="small muted" role="status"></p>
 
     <div id="who" class="who" hidden>
-      <h3>They say they are: <span id="who-label"></span></h3>
+      <p class="label">They claim to be</p>
+      <p class="who-name" id="who-label"></p>
       <p id="who-verify"></p>
     </div>
 
     <div id="tricks-box" hidden>
-      <h3>The tricks they used</h3>
-      <ul id="tricks" class="tricks"></ul>
+      <h3>The tricks in what they said</h3>
+      <ol id="tricks" class="tricks"></ol>
     </div>
 
     <h3>Do this now</h3>
     <ol id="steps" class="steps"></ol>
-    <ul id="reasons" class="reasons"></ul>
+
+    <details class="why">
+      <summary>Why the safety rules flagged this</summary>
+      <ul id="reasons"></ul>
+    </details>
 
     <div class="script">
-      <h3>Say this, then hang up</h3>
+      <p class="label">Say this, then hang up</p>
       <p id="hangup"></p>
     </div>
 
-    <div class="actions">
-      <a class="call" href="tel:1930">📞 Call 1930</a>
-      <button id="sos" type="button" class="sos">🆘 Alert my family (with my location)</button>
-      <button id="tell" type="button">💬 Message someone I trust</button>
-      <button id="speak" type="button">🔊 Read aloud</button>
-      <button id="speak-hi" type="button" lang="hi">🔊 हिंदी में सुनें</button>
+    <a class="btn btn-danger" href="tel:1930">Call 1930 now</a>
+    <div class="grid2">
+      <button id="sos" type="button" class="btn btn-outline" aria-describedby="sos-note">Alert family</button>
+      <button id="tell" type="button" class="btn btn-outline">Text someone I trust</button>
+      <button id="speak" type="button" class="btn btn-outline">Read aloud</button>
+      <button id="speak-hi" type="button" class="btn btn-outline">Listen in Hindi</button>
     </div>
+    <p id="sos-note" class="small muted">“Alert family” shares a call-me-now message with a map link to where you are.</p>
   </section>
 
-  <details>
+  <details class="card paid">
     <summary>I already paid or shared a code</summary>
     <ol>
       <li><a href="tel:1930">Call 1930</a> immediately. The sooner you call, the more money can be frozen.</li>
       <li>Call your bank on the number printed on your card. Ask them to block and dispute.</li>
       <li>Keep screenshots, numbers and transaction IDs. Do not delete chats.</li>
-      <li>File at <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a>.</li>
+      <li>File a complaint at <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a>.</li>
     </ol>
     <form id="complaint" autocomplete="off">
       <label>Amount lost <input name="amount" inputmode="numeric"></label>
@@ -103,17 +125,19 @@
       <label>Transaction reference (UTR) <input name="reference"></label>
       <label>Caller number or account <input name="contact"></label>
       <label>What happened <textarea name="story" rows="3"></textarea></label>
-      <button type="submit">Write my complaint</button>
+      <button type="submit" class="btn btn-primary">Write my complaint</button>
     </form>
     <label for="draft">Your draft (stays on this phone)</label>
     <textarea id="draft" rows="9" readonly></textarea>
-    <button id="copy" type="button">Copy draft</button>
+    <button id="copy" type="button" class="btn btn-outline">Copy draft</button>
   </details>
 
-  <p class="note">Hold On cannot confirm that a call is safe. Report suspicious numbers on
-    <a href="https://sancharsaathi.gov.in" rel="noopener noreferrer" target="_blank">Sanchar Saathi (Chakshu)</a>.</p>
+  <footer class="foot small muted">
+    Hold On can never confirm that a call is safe. Report suspicious numbers on
+    <a href="https://sancharsaathi.gov.in" rel="noopener noreferrer" target="_blank">Sanchar Saathi (Chakshu)</a>.
+  </footer>
 </main>
-<noscript><p class="note">Turn on JavaScript to check a call. You can still call 1930 above.</p></noscript>
+<noscript><p class="wrap small">Turn on JavaScript to check a call. You can still call 1930 above.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -126,7 +126,7 @@ The product must make the safest action obvious immediately and reduce the chanc
 ## 10. Technology constraints
 
 - Frontend: plain HTML, CSS, and JavaScript
-- Backend: one Vercel serverless function at `POST /api/check`
+- Backend: a Node.js HTTP service on Railway; `POST /api/check` is handled by the service
 - AI: Gemini, configured with `GEMINI_API_KEY`
 - Tests: Node.js built-in test runner
 - API request: `{ "text": string }`

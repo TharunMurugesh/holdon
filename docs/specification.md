@@ -9,7 +9,8 @@ Hold On is a single-page, no-login web app that interrupts authority-impersonati
 ```text
 holdon/
 ├─ api/
-│  └─ check.js              # Vercel POST /api/check handler
+│  └─ check.js              # POST /api/check validation and Gemini logic
+├─ server.js                # Railway Node HTTP server and static file serving
 ├─ public/
 │  ├─ index.html            # Accessible application shell
 │  ├─ styles.css            # Mobile-first styles
@@ -22,7 +23,7 @@ holdon/
 │  ├─ requirements.md
 │  └─ specification.md
 ├─ package.json
-└─ vercel.json
+└─ railway.json
 ```
 
 ## 3. Architecture
@@ -30,12 +31,12 @@ holdon/
 ```text
 Browser
   ├─ public/rules.js ───────────> instant baseline verdict
-  └─ POST /api/check ───────────> Vercel function ──> Gemini
+  └─ POST /api/check ───────────> Railway Node server ──> Gemini
                                       │
                                       └─ validated, redacted explanation
 ```
 
-`public/rules.js` is the single source of truth for signal IDs, text detection, risk ordering, and reason keys. It is loaded by the browser and imported by the Vercel function so that the instant result and server fallback use the same rules. The browser owns fixed safety and action copy. The serverless function validates input, redacts sensitive patterns, calls Gemini with a 7-second timeout, validates the model response, and returns a safe API shape. The browser stops waiting after 9 seconds. No request is persisted.
+`public/rules.js` is the single source of truth for signal IDs, text detection, risk ordering, and reason keys. It is loaded by the browser and imported by the Railway Node service so that the instant result and server fallback use the same rules. The browser owns fixed safety and action copy. The HTTP server serves the static client and routes `/api/check` to `api/check.js`. The API handler validates input, redacts sensitive patterns, calls Gemini with a 7-second timeout, validates the model response, and returns a safe API shape. The browser stops waiting after 9 seconds. No request is persisted.
 
 ## 4. Domain model
 
@@ -187,5 +188,5 @@ Manual checks should cover a 320px-wide viewport, keyboard-only navigation, visi
 - [ ] Implement `/api/check` validation, redaction, Gemini timeout, and fallback.
 - [ ] Add Node test-runner coverage for acceptance scenarios.
 - [ ] Verify mobile layout and accessibility manually.
-- [ ] Deploy to Vercel with `GEMINI_API_KEY` configured server-side.
+- [ ] Deploy to Railway with `GEMINI_API_KEY` configured server-side and `/health` as the deployment health check.
 - [ ] Verify the public GitHub repo, deployed URL, and LinkedIn post URL before 2:00 PM IST.

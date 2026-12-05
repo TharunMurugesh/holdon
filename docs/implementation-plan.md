@@ -26,7 +26,7 @@
 The earlier zip uses different IDs (`arrest`, `money`, and so on). Phase 2 renames them.
 
 ## Phase 1: Deploy the existing zip
-**Do:** push to a public GitHub repo, import into Vercel (preset Other), set `GEMINI_API_KEY`, deploy.
+**Do:** push to a public GitHub repo, create a Railway service from the repo, set `GEMINI_API_KEY`, deploy, and confirm the `/health` endpoint.
 **Check:**
 - [ ] `GET /` returns 200
 - [ ] `POST /api/check` with empty text returns 400
@@ -57,11 +57,11 @@ The earlier zip uses different IDs (`arrest`, `money`, and so on). Phase 2 renam
 - [ ] AI failure or timeout returns `source: "rules"`
 
 ## Phase 3: UI
-**Do:** Rename `style.css` to `styles.css` and update `index.html`. Add the STOP block first; "Digital arrest has no basis in Indian law."; `tel:1930` link; 8 warning-sign checkboxes; text box with counter and the privacy notice ("Typed text may be sent to Google's AI. Don't type OTPs or PINs."); verdict in an `aria-live` region; already-paid steps; trusted-person message (Web Share with copy fallback); read aloud; local complaint draft; Sanchar Saathi link (new tab, `rel="noopener noreferrer"`); the Not confirmed text from Decisions; and the AI line when `aiStrongWithoutSignals` is true.
-**Check:** run with `npx vercel dev`; a plain static server won't run `/api/check`. Confirm the full flow works locally: rule verdict appears instantly, AI result merges in, and AI timeout keeps the rule result.
+**Do:** Confirm `index.html` loads `public/styles.css`. Add the STOP block first; "Digital arrest has no basis in Indian law."; `tel:1930` link; 8 warning-sign checkboxes; text box with counter and the privacy notice ("Typed text may be sent to Google's AI. Don't type OTPs or PINs."); verdict in an `aria-live` region; already-paid steps; trusted-person message (Web Share with copy fallback); read aloud; local complaint draft; Sanchar Saathi link (new tab, `rel="noopener noreferrer"`); the Not confirmed text from Decisions; and the AI line when `aiStrongWithoutSignals` is true.
+**Check:** run with `npm run dev`; a plain static server won't run `/api/check`. Confirm the full flow works locally: rule verdict appears instantly, AI result merges in, and AI timeout keeps the rule result.
 
 ## Phase 4: Redeploy and phone test
-**Do:** push, let Vercel redeploy, test on a real phone.
+**Do:** push, let Railway redeploy, test on a real phone.
 **Check:** each case behaves correctly.
 - [ ] Scam
 - [ ] Harmless

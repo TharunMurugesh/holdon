@@ -18,4 +18,4 @@
 Cannot listen to calls or detect deepfakes. Interface is English only. Keyword rules can miss or over-flag. No rate limiting.
 
 ## Run
-`npm test`. Deploy on Vercel and set `GEMINI_API_KEY` (optional `GEMINI_MODEL`). Without a key the rules still work.
+Run locally with `npm run dev` and run tests with `npm test`. Deploy the repository to Railway and set `GEMINI_API_KEY` (optional `GEMINI_MODEL`). Railway starts `node server.js` and supplies `PORT`; `/health` is the deployment health-check endpoint. Without a Gemini key, the rules still work.

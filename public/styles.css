@@ -215,7 +215,6 @@ textarea:focus, form input:focus { border-color: var(--ink); }
   .layout > .stop .btn { margin-top: auto; }
   .layout > .stop .legal { margin-bottom: 20px; }
   .layout:not(:has(#next[hidden])) .stop-list { grid-template-columns: 1fr; }
-  .next-call { display: none; } /* the Call 1930 box sits right beside it */
 }
 
 @media (min-width: 1000px) {

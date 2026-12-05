@@ -1,5 +1,7 @@
 # Hold On — System Architecture
 
+> **Note:** This is a design-time document written before the build. The shipped app uses **Claude** (Anthropic) where this document says Gemini, and its layout follows the procedure order described in the [README](../README.md), which is the source of truth for current behaviour.
+
 ## 1. Purpose
 
 Hold On is a mobile-first web app that helps a person interrupt a suspected impersonation or “digital arrest” scam before sharing money, codes, or screen access. This document describes the proposed system boundaries and data flow; it does not implement them.

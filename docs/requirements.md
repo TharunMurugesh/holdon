@@ -1,5 +1,7 @@
 # Hold On — Product Requirements
 
+> **Note:** This is a design-time document written before the build. The shipped app uses **Claude** (Anthropic) where this document says Gemini, and its layout follows the procedure order described in the [README](../README.md), which is the source of truth for current behaviour.
+
 ## 1. Project context
 
 **Event:** PromptWars x Quad Bengaluru — 5 December 2026  

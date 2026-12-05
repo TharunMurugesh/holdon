@@ -1,5 +1,7 @@
 # Hold On — Initial Project Specification
 
+> **Note:** This is a design-time document written before the build. The shipped app uses **Claude** (Anthropic) where this document says Gemini, and its layout follows the procedure order described in the [README](../README.md), which is the source of truth for current behaviour.
+
 ## 1. Product summary
 
 Hold On is a single-page, no-login web app that interrupts authority-impersonation scams at the hook stage. The first screen prioritizes a short STOP instruction. The user can then select observed warning signs and optionally paste or type the caller’s words. A local rules engine returns a verdict immediately; Gemini may add explanation and raise the verdict, but cannot lower it or change the fixed action guidance.

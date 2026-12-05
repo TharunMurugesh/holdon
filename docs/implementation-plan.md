@@ -1,5 +1,7 @@
 # Hold On: Implementation Plan
 
+> **Note:** This is a design-time document written before the build. The shipped app uses **Claude** (Anthropic) where this document says Gemini, and its layout follows the procedure order described in the [README](../README.md), which is the source of truth for current behaviour.
+
 **Deadline:** submit before 2:00 PM IST, 5 Dec 2026. Two attempts; only the latest counts.
 **Submit:** public GitHub repo, deployed link, LinkedIn post tagging Quad AI.
 **Rule:** a working deployment beats extra features. Move on only when a phase's check passes. If the new version isn't stable in time, keep the last working deployment and make the README and post match it.

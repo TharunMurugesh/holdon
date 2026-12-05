@@ -1,5 +1,5 @@
 import {
-  SIGNALS, VERDICTS, TACTICS, IMPERSONATION, HANGUP_SCRIPT, HINDI, SAMPLES,
+  SIGNALS, VERDICTS, TACTICS, IMPERSONATION, HINDI, SAMPLES, scriptFor,
   assess, matchText, highest, scoreFloor, complaintDraft,
 } from './rules.js';
 
@@ -26,7 +26,6 @@ for (const sample of SAMPLES) {
   });
   $('samples').append(button);
 }
-$('hangup').textContent = `“${HANGUP_SCRIPT}”`;
 
 const reasonText = new Map(SIGNALS.map((signal) => [signal.id, signal.reason]));
 
@@ -55,13 +54,14 @@ function render({ level, signals = [], score, status = '', ai = null, aiStrongWi
   }
 
   const tricks = ai?.highlights || [];
-  $('tricks-box').hidden = tricks.length === 0;
+  $('hangup').textContent = `“${scriptFor(ai?.impersonating, signals)}”`;
   $('tricks').replaceChildren(...tricks.map((trick) => el('li', {},
     el('q', {}, trick.quote),
     el('span', { className: 'tactic' }, TACTICS[trick.tactic] || 'Warning sign'),
     el('p', {}, trick.explanation),
   )));
   result.hidden = false;
+  $('placeholder').hidden = true;
 }
 
 // ---------- Check ----------

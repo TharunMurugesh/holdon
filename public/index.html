@@ -18,7 +18,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap layout">
   <section class="stop" aria-labelledby="stop-title">
     <p class="eyebrow">Someone pressuring you on a call?</p>
     <h1 id="stop-title">Stop. You are not in trouble.</h1>
@@ -67,6 +67,16 @@
     </div>
   </section>
 
+  <aside id="placeholder" class="card placeholder" aria-hidden="true">
+    <p class="label">How Hold On helps</p>
+    <ol class="how">
+      <li><strong>Tell us what happened.</strong> Speak, type, tick boxes or add a screenshot.</li>
+      <li><strong>See why it was flagged.</strong> The exact lines that are tricks, and the truth behind each one.</li>
+      <li><strong>Know what to say.</strong> A short reply to end the call safely.</li>
+      <li><strong>Get help.</strong> Call 1930, alert family, and write your complaint.</li>
+    </ol>
+  </aside>
+
   <section id="result" class="card result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
     <div class="result-head">
       <span class="level" aria-hidden="true"></span>
@@ -83,23 +93,20 @@
       <p id="who-verify"></p>
     </div>
 
-    <div id="tricks-box" hidden>
-      <h3>The tricks in what they said</h3>
+    <div class="flagged">
+      <h3>Why this was flagged</h3>
       <ol id="tricks" class="tricks"></ol>
+      <ul id="reasons" class="reasons"></ul>
     </div>
-
-    <h3>Do this now</h3>
-    <ol id="steps" class="steps"></ol>
-
-    <details class="why">
-      <summary>Why the safety rules flagged this</summary>
-      <ul id="reasons"></ul>
-    </details>
 
     <div class="script">
-      <p class="label">Say this, then hang up</p>
+      <p class="label">What to say, then hang up</p>
       <p id="hangup"></p>
+      <p class="small muted">Hang up even if they shout, threaten or say you will be arrested.</p>
     </div>
+
+    <h3>Then do this</h3>
+    <ol id="steps" class="steps"></ol>
 
     <a class="btn btn-danger" href="tel:1930">Call 1930 now</a>
     <div class="grid2">

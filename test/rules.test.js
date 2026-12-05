@@ -58,3 +58,12 @@ test('every sample scenario is flagged by the rules alone', async () => {
   const { SAMPLES } = await import('../public/rules.js');
   for (const sample of SAMPLES) assert.notEqual(analyzeText(sample.text).level, 'unsure', sample.id);
 });
+
+test('every impersonation type has a fixed reply script', async () => {
+  const { IMPERSONATION, SCRIPTS, scriptFor, HANGUP_SCRIPT } = await import('../public/rules.js');
+  for (const key of Object.keys(IMPERSONATION)) assert.ok(SCRIPTS[key], key);
+  assert.match(scriptFor('family'), /calling you back/);
+  assert.match(scriptFor(undefined, ['otpPinRequest']), /number printed on my card/);
+  assert.match(scriptFor(undefined, ['arrestThreat']), /police station/);
+  assert.equal(scriptFor('none', []), HANGUP_SCRIPT);
+});

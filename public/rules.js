@@ -139,6 +139,33 @@ export const IMPERSONATION = Object.freeze({
 
 export const HANGUP_SCRIPT = 'I will verify this myself at my local police station or bank. I am ending this call now.';
 
+// Fixed reply to read out, chosen by who the caller claims to be.
+const OFFICIAL = 'Send me a written notice. I will go to my local police station in person to check it. I am ending this call now.';
+export const SCRIPTS = Object.freeze({
+  police: OFFICIAL,
+  cbi: OFFICIAL,
+  ed: OFFICIAL,
+  customs: 'I have not sent any illegal parcel. I will check with the courier company on its official website. I am ending this call now.',
+  government: OFFICIAL,
+  rbi: 'The RBI does not call people. I will speak to my own bank in person. Goodbye.',
+  bank: 'I will call my bank myself on the number printed on my card. I will not share any code. Goodbye.',
+  courier: 'I will track my parcel myself on the official website. I am ending this call now.',
+  telecom: 'I will check my SIM myself on Sanchar Saathi or at my operator\'s store. Goodbye.',
+  employer: 'I do not pay money to get a job. Please do not contact me again.',
+  investment: 'I do not invest through phone calls or messages. Please do not contact me again.',
+  family: 'I am hanging up and calling you back right now on your usual number.',
+  other: HANGUP_SCRIPT,
+  none: HANGUP_SCRIPT,
+});
+
+/** Pick the reply script; without an AI identity, fall back on the rule signals. */
+export function scriptFor(impersonating, signals = []) {
+  if (impersonating && impersonating !== 'none' && impersonating !== 'other') return SCRIPTS[impersonating] || HANGUP_SCRIPT;
+  if (signals.includes('otpPinRequest') || signals.includes('screenSharing')) return SCRIPTS.bank;
+  if (signals.includes('claimedAuthority') || signals.includes('arrestThreat')) return OFFICIAL;
+  return HANGUP_SCRIPT;
+}
+
 // Fixed Hindi versions of the verdicts, for read-aloud.
 export const HINDI = Object.freeze({
   danger: 'ख़तरा। यह धोखाधड़ी लगती है। अभी कॉल काटें। पैसे न भेजें। ओटीपी, पिन या स्क्रीन किसी को न दें। किसी भरोसेमंद व्यक्ति को बताएं। 1930 पर कॉल करें। डिजिटल अरेस्ट जैसा कोई क़ानून नहीं है।',

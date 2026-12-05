@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold On: scam call help</title>
+<meta name="description" content="On a suspicious call? Check it in seconds and know what to do.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Hold On.</h1>
+  <p class="lead">Scared by a call? You are allowed to stop. Tick what is happening.</p>
+  <a class="call" href="tel:1930">Money already sent? Call 1930 now</a>
+
+  <section aria-labelledby="h-flags">
+    <h2 id="h-flags">What is the caller doing?</h2>
+    <div id="flags"></div>
+    <label for="story">Or describe the call (optional)</label>
+    <textarea id="story" maxlength="2000" rows="3" placeholder="Example: they say my parcel has drugs and I must stay on video"></textarea>
+    <p class="note">Typed text may be sent to Google's AI to check it. Do not type OTPs, PINs or card numbers.</p>
+    <button id="check" type="button">Check this call</button>
+  </section>
+
+  <section id="result" tabindex="-1" aria-live="assertive" hidden>
+    <h2 id="verdict"></h2>
+    <ol id="steps"></ol>
+    <ul id="reasons"></ul>
+    <p id="status" class="note"></p>
+    <button id="speak" type="button">Read aloud</button>
+    <button id="tell" type="button">Message someone I trust</button>
+  </section>
+
+  <details>
+    <summary>I already paid or shared a code</summary>
+    <ol>
+      <li><a href="tel:1930">Call 1930</a> immediately.</li>
+      <li>Call your bank on the number printed on your card. Ask them to block and dispute.</li>
+      <li>Keep screenshots, numbers and transaction IDs. Do not delete chats.</li>
+      <li>File at <a href="https://cybercrime.gov.in" rel="noopener" target="_blank">cybercrime.gov.in</a>.</li>
+    </ol>
+    <form id="complaint">
+      <label>Amount lost <input name="amount" inputmode="numeric"></label>
+      <label>Date and time <input name="when"></label>
+      <label>Transaction reference (UTR) <input name="reference"></label>
+      <label>Caller number or account <input name="contact"></label>
+      <label>What happened <textarea name="story" rows="3"></textarea></label>
+      <button type="submit">Write my complaint</button>
+    </form>
+    <label for="draft">Your draft (stays on this phone)</label>
+    <textarea id="draft" rows="9" readonly></textarea>
+    <button id="copy" type="button">Copy draft</button>
+  </details>
+
+  <p class="note">This is guidance, not a guarantee. Report suspicious numbers on
+    <a href="https://sancharsaathi.gov.in" rel="noopener" target="_blank">Sanchar Saathi (Chakshu)</a>.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

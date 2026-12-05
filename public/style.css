@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:1.1rem/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}
+h1{margin:.2em 0;font-size:2.4rem}
+.lead{font-size:1.25rem}
+.note{font-size:.9rem;color:#444}
+.call,button{display:block;width:100%;min-height:52px;margin:12px 0;padding:14px;border:0;border-radius:10px;font:inherit;font-weight:700;text-align:center;cursor:pointer}
+.call{background:#9b1111;color:#fff;text-decoration:none}
+button{background:#123a72;color:#fff}
+.flag{display:flex;gap:12px;align-items:center;margin:8px 0;padding:12px;border:2px solid #999;border-radius:10px}
+.flag:has(:checked){border-color:#123a72;background:#eaf1fc}
+input[type=checkbox]{width:24px;height:24px;flex:none}
+textarea,form input{display:block;width:100%;padding:10px;font:inherit;border:2px solid #777;border-radius:8px;margin-bottom:8px}
+#result{margin:16px 0;padding:16px;border:4px solid #555;border-radius:12px;background:#f3f3f3}
+#result[data-level=danger]{border-color:#9b1111;background:#fff0f0}
+#result[data-level=caution]{border-color:#8a5a00;background:#fff8e6}
+#steps{font-size:1.25rem;font-weight:700}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+:focus-visible{outline:4px solid #e08a00;outline-offset:2px}

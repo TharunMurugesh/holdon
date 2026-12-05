@@ -6,7 +6,7 @@ import { handleCheck } from './api/check.js';
 
 const projectDir = dirname(fileURLToPath(import.meta.url));
 const publicDir = resolve(projectDir, 'public');
-const maxBodyBytes = 16 * 1024;
+const maxBodyBytes = 3 * 1024 * 1024; // room for one downscaled screenshot
 
 // Static assets are small and fixed, so load them once at start-up.
 const assetTypes = [
@@ -22,7 +22,7 @@ const securityHeaders = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
   'x-frame-options': 'DENY',
-  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'permissions-policy': 'camera=(), microphone=(self), geolocation=(self)',
   'strict-transport-security': 'max-age=31536000',
 };
 
@@ -37,7 +37,7 @@ function sendJson(response, status, body, extra = {}) {
 }
 
 /** Fixed-window, per-client limiter that protects the Gemini quota. */
-export function createRateLimiter({ limit = 20, windowMs = 60_000, now = Date.now } = {}) {
+export function createRateLimiter({ limit = 10, windowMs = 60_000, now = Date.now } = {}) {
   const hits = new Map();
   return (clientId) => {
     const time = now();
@@ -109,7 +109,7 @@ export function createApp({ check = handleCheck, allow = createRateLimiter() } =
       ...securityHeaders,
       'content-type': asset.type,
       'cache-control': 'no-cache',
-      'content-security-policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      'content-security-policy': "default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
     });
     response.end(request.method === 'HEAD' ? undefined : asset.body);
   });

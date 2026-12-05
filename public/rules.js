@@ -99,3 +99,57 @@ export function complaintDraft({ amount, when, reference, contact, story } = {})
     'I request that this complaint be investigated.',
   ].join('\n');
 }
+
+export function scoreFloor(level) {
+  return { danger: 80, caution: 50, unsure: 10 }[level] ?? 10;
+}
+
+// Fixed labels for the manipulation tactics the AI may point out.
+export const TACTICS = Object.freeze({
+  fakeAuthority: 'Pretending to be an official',
+  legalThreat: 'Fake legal threat',
+  urgency: 'Rushing you',
+  isolation: 'Cutting you off from help',
+  moneyDemand: 'Asking for money',
+  credentialTheft: 'Stealing codes or passwords',
+  remoteAccess: 'Taking over your phone',
+  fear: 'Scaring you',
+  falsePromise: 'Too good to be true',
+  emotionalPressure: 'Playing on your emotions',
+});
+export const TACTIC_IDS = Object.freeze(Object.keys(TACTICS));
+
+// Fixed, verified guidance for whoever the caller claims to be.
+export const IMPERSONATION = Object.freeze({
+  police: { label: 'Police', verify: 'Real police never question or arrest anyone over a video call. Call 112 or visit your local police station.' },
+  cbi: { label: 'CBI', verify: 'The CBI never asks for money or keeps people on video calls. "Digital arrest" does not exist in Indian law.' },
+  ed: { label: 'Enforcement Directorate (ED)', verify: 'The ED sends written summons. It never asks you to transfer money to "verify" it.' },
+  customs: { label: 'Customs', verify: 'Customs never asks you to pay a fine over the phone or by UPI. Check with the courier company on its official website.' },
+  rbi: { label: 'Reserve Bank of India', verify: 'The RBI does not call members of the public or hold anyone\'s money.' },
+  bank: { label: 'A bank', verify: 'Banks never ask for your OTP, PIN or password. Call the number printed on the back of your card.' },
+  courier: { label: 'A courier company', verify: 'Courier companies do not hand cases to the police over the phone. Track your parcel on the official website yourself.' },
+  telecom: { label: 'TRAI or a telecom company', verify: 'TRAI does not disconnect numbers by phone. Check your SIMs on sancharsaathi.gov.in.' },
+  employer: { label: 'An employer or recruiter', verify: 'Real jobs never ask you to pay a fee or to "complete tasks" for money first.' },
+  investment: { label: 'An investment adviser', verify: 'Guaranteed high returns are a sign of a scam. Check SEBI registration at sebi.gov.in.' },
+  family: { label: 'A family member', verify: 'Voices can be cloned with AI. Hang up and call your relative back on the number you already have.' },
+  government: { label: 'A government official', verify: 'Government offices send written notices. They never demand urgent payment over the phone.' },
+  other: { label: 'Someone you do not know', verify: 'Hang up and contact the organisation using a number you find yourself.' },
+  none: null,
+});
+
+export const HANGUP_SCRIPT = 'I will verify this myself at my local police station or bank. I am ending this call now.';
+
+// Fixed Hindi versions of the verdicts, for read-aloud.
+export const HINDI = Object.freeze({
+  danger: 'ख़तरा। यह धोखाधड़ी लगती है। अभी कॉल काटें। पैसे न भेजें। ओटीपी, पिन या स्क्रीन किसी को न दें। किसी भरोसेमंद व्यक्ति को बताएं। 1930 पर कॉल करें। डिजिटल अरेस्ट जैसा कोई क़ानून नहीं है।',
+  caution: 'सावधान। चेतावनी के संकेत हैं। कॉल काटें। कुछ भी न भेजें। खुद ढूंढे गए नंबर से जांच करें। किसी भरोसेमंद व्यक्ति से पूछें।',
+  unsure: 'पुष्टि नहीं हुई। इसका मतलब यह नहीं कि कॉल सुरक्षित है। कॉल काटें और खुद ढूंढे गए नंबर से जांच करें।',
+});
+
+// Realistic sample scripts so anyone can try the AI in one tap.
+export const SAMPLES = Object.freeze([
+  { id: 'digital-arrest', label: 'CBI "digital arrest"', text: 'Hello, I am Inspector Sharma from CBI Mumbai. A parcel in your name with drugs and fake passports was seized by customs. Your Aadhaar is linked to money laundering. You are under digital arrest. Stay on this video call and do not tell your family, this is a confidential investigation. To prove your innocence transfer your savings to the RBI verification account within 1 hour or a warrant will be issued.' },
+  { id: 'bank-kyc', label: 'Bank KYC block', text: 'Dear customer this is SBI head office. Your account will be blocked today because your KYC is not updated. Please install the QuickSupport app so our officer can help you, and tell me the OTP you just received to complete verification. Hurry, only 30 minutes left.' },
+  { id: 'voice-clone', label: 'Crying relative', text: 'Mummy it is me, I had an accident and the police have caught me. Please don\'t tell papa. Send 50,000 rupees on this UPI quickly, the officer is standing here, I will explain later. Please mummy, fast.' },
+  { id: 'job', label: 'Work-from-home job', text: 'Congratulations, you are selected for a part time job, earn 5000 per day by liking YouTube videos. First pay a 999 registration fee to activate your account. Later tasks need a deposit but you get 30 percent returns guaranteed.' },
+]);

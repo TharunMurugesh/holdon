@@ -46,7 +46,7 @@ test('API rejects oversized bodies', async () => {
   const limiter = createApp({ check: async () => ({ status: 200, body: {} }) });
   await new Promise((done) => limiter.listen(0, '127.0.0.1', done));
   const response = await fetch(`http://127.0.0.1:${limiter.address().port}/api/check`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'x'.repeat(20_000) }),
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'x'.repeat(4 * 1024 * 1024) }),
   });
   assert.equal(response.status, 413);
   limiter.close();

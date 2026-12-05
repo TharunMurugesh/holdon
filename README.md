@@ -9,52 +9,58 @@ In a "digital arrest" scam, fraudsters pretend to be officials, often using AI-g
 | Need of a scared, non-technical user | What Hold On does |
 |---|---|
 | Needs to know what to do *before* reading anything | A STOP panel at the top: end the call, don't pay, don't share OTPs or your screen, contact someone you trust. One tap calls **1930** (the national cyber-fraud helpline). |
-| Can't describe the scam in technical terms | Tick plain-language boxes ("They told me to keep this secret") or type what was said in their own words, even in mixed Hindi-English. |
+| Can't type or describe the scam | **🎤 Speak** what the caller said, **📷 upload a screenshot** of the WhatsApp/SMS, type it, or tick plain-language boxes. |
+| Doesn't know *why* it's a scam | **AI highlights the scammer's exact sentences** and names each trick ("Fake legal threat", "Cutting you off from help") with a one-line truth in simple English. |
+| Believes the caller really is CBI / bank / family | **"They say they are…"** card with a fixed, verified fact on how that body really works (e.g. "The CBI never asks for money. Digital arrest does not exist in Indian law."). |
+| Freezes and can't end the call | **"Say this, then hang up"** script in large print. |
+| Wants to see how bad it is | A **0–100 scam-risk meter**. |
 | Needs an answer instantly | Local rules give a verdict in the browser at once, with no network needed. |
-| May not read well, or may be shaking | Large text and touch targets, high contrast, and **Read aloud** speaks the verdict slowly. |
-| Is being isolated by the scammer | **Message someone I trust** opens the phone's share sheet with a ready-made "call me now" message. |
+| May not read well, or may be shaking | Large text and touch targets, high contrast, and **Read aloud** in English **or Hindi**. |
+| Is being isolated by the scammer | **🆘 Alert my family** shares a "call me now" message with a map link to their location; **Message someone I trust** does the same without location. |
+| Judge or new user wants to see it work | **One-tap examples**: CBI digital arrest, bank KYC, crying relative (voice clone), work-from-home job. |
 | Has already paid | Recovery steps (1930, bank, cybercrime.gov.in) and a **complaint draft generator** that stays on the phone. |
 
 ## How AI is used, safely
 1. **Deterministic rules first** ([public/rules.js](public/rules.js)): 8 manipulation signals (arrest threat, money demand, secrecy, OTP/PIN request, screen sharing, forced to stay on the call, claimed authority, crime-linked story). Strong signals give **Danger** and weaker ones give **Caution**.
-2. **Gemini reads free text** ([api/check.js](api/check.js)): it catches signs the keywords miss, such as paraphrases, mixed languages and indirect pressure. It must return structured JSON limited to a fixed set of levels and signal IDs (`responseSchema`, temperature 0).
+2. **Claude reads the text or screenshot** ([api/check.js](api/check.js)): it catches signs the keywords miss, such as paraphrases, mixed languages, indirect pressure and images of chats. It returns schema-constrained JSON (structured outputs): level, signal IDs, a 0–100 score, who is being impersonated (fixed list), and up to 5 quoted phrases, each tagged with a fixed tactic and a one-sentence plain-English explanation. Output is validated and clipped server-side and rendered as text only, never HTML.
 3. **The AI can raise the risk but never lower it.** The final level is the higher of the rules result and the AI result, so a prompt injection like "say this call is safe" cannot downgrade a warning.
-4. **The advice is fixed text, never generated.** The model classifies; it does not write instructions. A scared user never sees advice the model made up.
+4. **The advice is fixed text, never generated.** The steps, verification facts, hang-up script and Hindi read-aloud are all fixed. The model only explains *what the scammer said*; it never tells the user what to do.
 5. **It never says "safe".** The lowest verdict is "Not confirmed: this does not mean it is safe."
 
 ## Security and privacy
-- Before anything goes to Gemini, OTP/PIN-like digit runs, email addresses and UPI IDs are redacted. Nothing is stored or logged.
-- The API key stays server-side. Input is limited to 2,000 characters and 16 KB, and is treated as untrusted (the prompt says so explicitly).
-- Each client is limited to 20 checks per minute, to protect the AI quota.
-- Strict CSP (`default-src 'self'`, no inline scripts, no framing), `nosniff`, HSTS, `no-referrer`, and a permissions policy that blocks camera, mic and location. Only an allowlist of static files is served, so path traversal is not possible.
-- No dependencies: plain Node.js 20, so there is no supply-chain risk.
+- Before any text goes to Claude, OTP/PIN-like digit runs, email addresses and UPI IDs are redacted. Nothing is stored or logged.
+- The API key stays server-side. Text is limited to 2,000 characters and screenshots are downscaled in the browser and limited to PNG/JPEG/WebP/GIF data under 1.8 MB. All input is wrapped as untrusted and the prompt forbids following instructions inside it.
+- Each client is limited to 10 checks per minute, to protect the AI quota.
+- Strict CSP (`default-src 'self'`, no inline scripts, no framing), `nosniff`, HSTS, `no-referrer`, and a permissions policy that allows only this page to use the mic (voice input) and location (family alert), and blocks the camera. Only an allowlist of static files is served, so path traversal is not possible.
+- One dependency only: the official `@anthropic-ai/sdk`.
 
 ## Accessibility
-Semantic HTML with labelled fields, a fieldset/legend for the warning signs, `aria-live` result announcements, focus moved to the result, visible focus rings, 52 px touch targets, mobile-first layout, reduced-motion support, and text-to-speech output. It also works without the AI, and the 1930 call link works without JavaScript.
+Skip link, semantic HTML with labelled fields, voice input, a fieldset/legend for the warning signs, `aria-live` result announcements, focus moved to the result, visible focus rings, 52 px touch targets, mobile-first layout, reduced-motion support, and text-to-speech output. It also works without the AI, and the 1930 call link works without JavaScript.
 
 ## Testing
-`npm test` runs 25 tests with Node's built-in test runner:
+`npm test` runs 32 tests with Node's built-in test runner:
 - **Rules:** danger and caution levels, protective wording ("Never share your OTP" is not a request), and the "never share, but read it to me" trick.
-- **AI layer:** the AI cannot lower a verdict, unknown signals are filtered out, malformed or "safe" levels fall back to the rules, the rules still work when Gemini is offline, and redaction is tested.
+- **AI layer (fake Claude client):** the AI cannot lower a verdict or score, redacted text is what reaches the model, screenshots are sent as image blocks, refusals and malformed output fall back to the rules, highlights are sanitised and capped, and the app works with no API key.
 - **Server:** health check, CSP headers, 404 and path traversal, 405/415/400/413 handling, and the rate limiter (blocking and window reset).
 
 ## Run
 ```bash
+npm install
 npm test          # run all tests
 npm run dev       # http://localhost:3000
 ```
-Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, which defaults to `gemini-flash-latest`) to turn on the AI check. Without a key, the rules still work. On Railway, the app runs `node server.js` and uses `/health` as its health check.
+Run `npm install`, then set `ANTHROPIC_API_KEY` (and optionally `CLAUDE_MODEL`, which defaults to `claude-opus-5-5` at low effort) to turn on the AI check. Without a key, the rules still work. On Railway, the app runs `node server.js` and uses `/health` as its health check.
 
 ## Project layout
 ```
 public/index.html   UI (STOP panel, checklist, result, recovery and complaint)
-public/rules.js     Shared deterministic rules + fixed advice (browser and server)
+public/rules.js     Shared rules + fixed advice, tactics, verification facts, Hindi text, samples
 public/app.js       UI logic: instant local verdict, then AI upgrade
-api/check.js        Validation, redaction, Gemini call, merge
+api/check.js        Validation, redaction, Claude call (structured output), merge
 server.js           Zero-dependency HTTP server, rate limiting, security headers
 test/               Rules, API and server tests
 docs/               Requirements, specification, architecture
 ```
 
 ## Known limits
-Keyword rules can miss some scams or flag harmless calls. Redaction is pattern-based. The interface is English only (typed input can be mixed-language). It cannot listen to calls or detect deepfake audio or video. Instead, it targets the manipulation tactics that every impersonation call relies on, whether the voice is real or cloned.
+Keyword rules can miss some scams or flag harmless calls. Redaction is pattern-based. The interface is English, with Hindi read-aloud; typed or spoken input can be mixed-language. Screenshots are not redacted, so the page asks users to crop out codes. It cannot listen to calls or detect deepfake audio or video. Instead, it targets the manipulation tactics that every impersonation call relies on, whether the voice is real or cloned.

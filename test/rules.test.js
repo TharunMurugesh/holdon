@@ -53,3 +53,8 @@ test('unknown AI signal keys are ignored', () => {
   assert.equal(merged.level, 'unsure');
   assert.deepEqual(merged.signals, []);
 });
+
+test('every sample scenario is flagged by the rules alone', async () => {
+  const { SAMPLES } = await import('../public/rules.js');
+  for (const sample of SAMPLES) assert.notEqual(analyzeText(sample.text).level, 'unsure', sample.id);
+});

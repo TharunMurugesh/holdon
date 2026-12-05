@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hold On — Check a suspicious call</title>
 <meta name="theme-color" content="#173f32">
-<meta name="description" content="Pause, spot warning signs, and get help before sharing money or information.">
+<meta name="description" content="Pause, spot the scammer's tricks with AI, and get help before sharing money or information.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#h-check">Skip to the call checker</a>
 <main>
-  <header class="brand"><span aria-hidden="true">H</span> Hold On</header>
+  <header class="brand"><span aria-hidden="true">H</span> Hold On <small>AI scam shield</small></header>
+
   <section class="stop" aria-labelledby="stop-title">
     <p class="eyebrow">Being pressured on a call?</p>
     <h1 id="stop-title">Stop. Take a breath.</h1>
@@ -19,32 +21,78 @@
       <li>Do not share OTPs, PINs, or your screen.</li><li>Contact someone you trust.</li>
     </ul>
     <p class="legal">Digital arrest has no basis in Indian law.</p>
-    <a class="call" href="tel:1930">Call 1930</a>
+    <a class="call" href="tel:1930">📞 Call 1930 cyber helpline</a>
   </section>
 
-  <section aria-labelledby="h-flags">
-    <h2 id="h-flags">What is the caller doing?</h2>
-    <p>Choose anything the caller did or said.</p>
-    <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
-    <label for="story">Optional: type what the caller said</label>
-    <textarea id="story" maxlength="2000" rows="3" aria-describedby="privacy-note" placeholder="Example: they say my parcel has drugs and I must stay on video"></textarea>
-    <div class="text-meta"><span id="privacy-note">Typed text may be sent to Google's AI. Don't type OTPs or PINs.</span><span id="char-count" aria-live="off">0 / 2,000</span></div>
-    <button id="check" type="button">Check this call</button>
+  <section aria-labelledby="h-check">
+    <h2 id="h-check">What did they say?</h2>
+    <p>Say it, type it, or upload a screenshot. AI will point out the tricks.</p>
+
+    <div class="input-wrap">
+      <label for="story" class="sr-only">What the caller said</label>
+      <textarea id="story" maxlength="2000" rows="5" aria-describedby="privacy-note"
+        placeholder="Example: They say they are from CBI, my parcel had drugs and I must stay on video"></textarea>
+      <button id="mic" type="button" class="mic" aria-pressed="false" hidden>🎤 Speak</button>
+    </div>
+    <div class="text-meta"><span id="privacy-note">Numbers that look like OTPs, emails and UPI IDs are removed before AI sees your text. Nothing is stored.</span><span id="char-count">0 / 2,000</span></div>
+
+    <div class="upload">
+      <label for="shot" class="upload-label">📷 Add a screenshot of the message or chat</label>
+      <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="shot-note">
+      <p id="shot-note" class="note">Crop out any OTP, PIN or bank details first. Screenshots are checked by AI and not stored.</p>
+      <div id="shot-preview" hidden><img id="shot-img" alt="Screenshot to check"><button id="shot-clear" type="button" class="link">Remove screenshot</button></div>
+    </div>
+
+    <details class="flags-box">
+      <summary>Or tick what the caller is doing</summary>
+      <fieldset id="flags" class="flags"><legend class="sr-only">Warning signs</legend></fieldset>
+    </details>
+
+    <button id="check" type="button" class="primary">Check this call</button>
+
+    <p class="samples-title">Try an example:</p>
+    <div id="samples" class="samples"></div>
   </section>
 
   <section id="result" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
+    <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+    <p class="score"><span id="score">0</span>/100 scam risk</p>
     <h2 id="verdict"></h2>
-    <ol id="steps"></ol>
-    <ul id="reasons"></ul>
-    <p id="status" class="note"></p>
-    <button id="speak" type="button">Read aloud</button>
-    <button id="tell" type="button">Message someone I trust</button>
+    <p id="summary" class="summary"></p>
+    <p id="status" class="note" role="status"></p>
+
+    <div id="who" class="who" hidden>
+      <h3>They say they are: <span id="who-label"></span></h3>
+      <p id="who-verify"></p>
+    </div>
+
+    <div id="tricks-box" hidden>
+      <h3>The tricks they used</h3>
+      <ul id="tricks" class="tricks"></ul>
+    </div>
+
+    <h3>Do this now</h3>
+    <ol id="steps" class="steps"></ol>
+    <ul id="reasons" class="reasons"></ul>
+
+    <div class="script">
+      <h3>Say this, then hang up</h3>
+      <p id="hangup"></p>
+    </div>
+
+    <div class="actions">
+      <a class="call" href="tel:1930">📞 Call 1930</a>
+      <button id="sos" type="button" class="sos">🆘 Alert my family (with my location)</button>
+      <button id="tell" type="button">💬 Message someone I trust</button>
+      <button id="speak" type="button">🔊 Read aloud</button>
+      <button id="speak-hi" type="button" lang="hi">🔊 हिंदी में सुनें</button>
+    </div>
   </section>
 
   <details>
     <summary>I already paid or shared a code</summary>
     <ol>
-      <li><a href="tel:1930">Call 1930</a> immediately.</li>
+      <li><a href="tel:1930">Call 1930</a> immediately. The sooner you call, the more money can be frozen.</li>
       <li>Call your bank on the number printed on your card. Ask them to block and dispute.</li>
       <li>Keep screenshots, numbers and transaction IDs. Do not delete chats.</li>
       <li>File at <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a>.</li>
